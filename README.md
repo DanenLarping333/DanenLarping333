@@ -1,18 +1,16 @@
-<p align="center">
-  <img src="rukia.jpg" alt="Rukia Kuchiki" width="100%" />
-</p>
+## Danendra
 
-### Hi, I'm Danendra
+Student developer from Indonesia. Building a small set of practical web, CLI, and agent-safety tools.
 
-Student and developer from Indonesia. I prefer building a small number of plain, useful tools over chasing big feature lists.
+### Projects
 
-**Focus**
-- Web tools with HTML, CSS, and JavaScript
-- Scripting and small utilities in Python
-- Learning C++
+| Project | Description | Stack |
+| :--- | :--- | :--- |
+| [**untrusted**](https://github.com/DanenLarping333/untrusted) | Runtime safety rules and a read-only secret scanner for coding agents | Agent Skills, Node.js |
 
-**Projects**
-- [untrusted](https://github.com/DanenLarping333/untrusted): runtime safety Agent Skills for coding agents (untrusted input, secret hygiene, and unfamiliar repositories).
+### Tools & Languages
+
+`HTML` · `CSS` · `JavaScript` · `Python` · `C++`
 
 ---
 
