@@ -12,7 +12,7 @@ Student and developer from Indonesia. I prefer building a small number of plain,
 - Learning C++
 
 **Projects**
-Rebuilding my public repositories from scratch. New tools will appear here once they are tested and genuinely useful.
+- [untrusted](https://github.com/DanenLarping333/untrusted): runtime safety Agent Skills for coding agents (untrusted input, secret hygiene, and unfamiliar repositories).
 
 ---
 
