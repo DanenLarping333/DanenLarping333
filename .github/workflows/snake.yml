@@ -1,4 +1,4 @@
-name: Generate Profile Assets
+name: Generate Snake
 
 on:
   schedule:
@@ -13,18 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Test stats generator
-        run: node --test scripts/build-stats.test.mjs
-
-      - name: Generate contribution snake
+      - name: Generate animation
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: DanenLarping333
@@ -34,12 +23,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Generate monochrome GitHub stats
-        run: node scripts/build-stats.mjs
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Publish generated assets
+      - name: Publish animation
         uses: crazy-max/ghaction-github-pages@v3.1.0
         with:
           target_branch: output

@@ -1,35 +1,16 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
-  <img alt="Danendra, student developer in Singaraja, Indonesia" src="./assets/header-light.svg" width="840" height="108" />
-</picture>
+### Danendra
 
-<br />
+Student developer in Singaraja, Indonesia. I write small CLI tools, web pages, and runtime safety rules for coding agents.
 
-### Work
+I prefer compact codebases with few dependencies and clear limits over heavy frameworks or flashy dashboards.
 
-**[untrusted](https://github.com/DanenLarping333/untrusted)** (Agent Skills, Node.js, MIT)<br />
-Runtime safety rules for coding agents, paired with a read-only standard-library secret scanner. Covers prompt-injection boundaries, secret hygiene, and unfamiliar repository triage.
+#### Projects
 
-<br />
+- **[untrusted](https://github.com/DanenLarping333/untrusted)**: three Agent Skills (`untrusted-input`, `secret-hygiene`, `untrusted-repo`) and a read-only Node.js secret scanner that help keep coding agents from leaking secrets or running unfamiliar code blindly.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DanenLarping333/DanenLarping333/output/stats-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DanenLarping333/DanenLarping333/output/stats-light.svg" />
-  <img alt="GitHub activity ledger for DanenLarping333" src="https://raw.githubusercontent.com/DanenLarping333/DanenLarping333/output/stats-light.svg" width="840" height="88" />
-</picture>
+#### Working with
 
-<br />
-
-### Focus
-
-- Runtime boundaries and read-only checks for coding agents
-- Small, zero-dependency CLI tools
-- Quiet, readable web interfaces
-
-### Tools
-
-JavaScript · Node.js · Python · C++ · HTML · CSS · Git
+JavaScript, Node.js, Python, C++, HTML, CSS, and Git.
 
 ---
 

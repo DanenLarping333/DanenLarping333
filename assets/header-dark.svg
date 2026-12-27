@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="108" viewBox="0 0 840 108" role="img" aria-labelledby="title desc">
-  <title id="title">Danendra</title>
-  <desc id="desc">Danendra (@DanenLarping333), student developer in Singaraja, Indonesia building small web, CLI, and agent-safety tools.</desc>
-  <text x="0" y="16" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">@DanenLarping333</text>
-  <text x="840" y="16" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Singaraja, Indonesia</text>
-  <text x="0" y="58" fill="#f0f6fc" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="400" letter-spacing="-0.4">Danendra</text>
-  <text x="0" y="86" fill="#9aa4b2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15">Student developer building small web, CLI, and agent-safety tools.</text>
-  <line x1="0" y1="107.5" x2="840" y2="107.5" stroke="#30363d" stroke-width="1" />
-</svg>
