@@ -8,22 +8,14 @@ const OUT_DIR = process.env.STATS_OUT_DIR || "dist";
 
 const THEMES = {
   dark: {
-    bg: "#11161d",
-    border: "#30363d",
-    divider: "#21262d",
+    rule: "#30363d",
     fg: "#f0f6fc",
     muted: "#9aa4b2",
-    track: "#21262d",
-    segments: ["#e6edf3", "#8b949e", "#6e7681", "#484f58"],
   },
   light: {
-    bg: "#f6f8fa",
-    border: "#d0d7de",
-    divider: "#d8dee4",
+    rule: "#d0d7de",
     fg: "#1f2328",
     muted: "#57606a",
-    track: "#d8dee4",
-    segments: ["#1f2328", "#424a53", "#6e7781", "#8c959f"],
   },
 };
 
@@ -82,7 +74,7 @@ export function summarizeUserStats(user, updatedDate) {
   const totalBytes = Array.from(langBytes.values()).reduce((a, b) => a + b, 0);
   const topLanguages = Array.from(langBytes.entries())
     .sort((a, b) => b[1] - a[1])
-    .slice(0, 4)
+    .slice(0, 3)
     .map(([name, bytes]) => ({
       name,
       bytes,
@@ -105,78 +97,41 @@ export function renderStatsSvg(stats, themeName) {
     throw new Error(`Unsupported theme: ${themeName}`);
   }
 
-  const barX = 456;
-  const barY = 58;
-  const barW = 356;
-  const barH = 10;
-  const gap = 2;
+  const primaryLang = stats.topLanguages[0];
+  const primaryTitle = primaryLang ? escapeXml(primaryLang.name) : "None yet";
+  const primarySub =
+    stats.topLanguages.length > 1
+      ? stats.topLanguages
+          .map((l) => `${escapeXml(l.name)} ${Math.round(l.pct)}%`)
+          .join(" / ")
+      : primaryLang
+        ? `${primaryLang.pct.toFixed(1)}% of public code`
+        : "No public language data yet";
 
-  const langs = stats.topLanguages;
-  const pctSum = langs.reduce((sum, l) => sum + l.pct, 0);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="88" viewBox="0 0 840 88" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub Activity Ledger for ${escapeXml(stats.login)}</title>
+  <desc id="desc">Public repos: ${stats.publicRepos}. Stars: ${stats.totalStars}. Contributions in last 12 months: ${stats.contributions}. Primary language: ${primaryTitle}.</desc>
 
-  let barMarkup = `<rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="3" fill="${t.track}" />`;
-  let langListMarkup = `<text x="${barX}" y="96" fill="${t.muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">No public language data yet.</text>`;
+  <line x1="0" y1="0.5" x2="840" y2="0.5" stroke="${t.rule}" stroke-width="1" />
 
-  if (langs.length > 0 && pctSum > 0) {
-    const usableW = Math.max(0, barW - gap * (langs.length - 1));
-    let cursorX = barX;
-    const segments = langs.map((lang, idx) => {
-      const isLast = idx === langs.length - 1;
-      const remaining = Math.max(0, barX + barW - cursorX);
-      const rawWidth = isLast
-        ? remaining
-        : Math.max(4, Math.round((lang.pct / pctSum) * usableW));
-      const width = Math.min(rawWidth, remaining);
-      const fill = t.segments[idx % t.segments.length];
-      const seg = `<rect x="${cursorX}" y="${barY}" width="${width}" height="${barH}" rx="2" fill="${fill}" />`;
-      cursorX += width + gap;
-      return seg;
-    });
-    barMarkup = segments.join("\n  ");
+  <text x="0" y="34" fill="${t.fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="600">${stats.publicRepos}</text>
+  <text x="0" y="54" fill="${t.muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Public repositories</text>
 
-    langListMarkup = langs
-      .map((lang, idx) => {
-        const col = idx % 2;
-        const row = Math.floor(idx / 2);
-        const x = barX + col * 184;
-        const y = 96 + row * 26;
-        const fill = t.segments[idx % t.segments.length];
-        return [
-          `<rect x="${x}" y="${y - 9}" width="8" height="8" rx="1.5" fill="${fill}" />`,
-          `<text x="${x + 15}" y="${y}" fill="${t.fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">${escapeXml(lang.name)}</text>`,
-          `<text x="${x + 168}" y="${y}" text-anchor="end" fill="${t.muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">${lang.pct.toFixed(1)}%</text>`,
-        ].join("\n  ");
-      })
-      .join("\n  ");
-  }
+  <line x1="186" y1="14" x2="186" y2="56" stroke="${t.rule}" stroke-width="1" />
+  <text x="210" y="34" fill="${t.fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="600">${stats.totalStars}</text>
+  <text x="210" y="54" fill="${t.muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Total stars</text>
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="168" viewBox="0 0 840 168" role="img" aria-labelledby="title desc">
-  <title id="title">GitHub Stats for ${escapeXml(stats.login)}</title>
-  <desc id="desc">Public repositories: ${stats.publicRepos}. Total stars: ${stats.totalStars}. Contributions in last 12 months: ${stats.contributions}.</desc>
+  <line x1="354" y1="14" x2="354" y2="56" stroke="${t.rule}" stroke-width="1" />
+  <text x="378" y="34" fill="${t.fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="600">${stats.contributions}</text>
+  <text x="378" y="54" fill="${t.muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Contributions (12m)</text>
 
-  <rect x="0.5" y="0.5" width="411" height="167" rx="8" fill="${t.bg}" stroke="${t.border}" />
-  <text x="24" y="34" fill="${t.fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">GitHub activity (public)</text>
-  <line x1="24" y1="46" x2="388" y2="46" stroke="${t.divider}" stroke-width="1" />
+  <line x1="564" y1="14" x2="564" y2="56" stroke="${t.rule}" stroke-width="1" />
+  <text x="588" y="34" fill="${t.fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600">${primaryTitle}</text>
+  <text x="588" y="54" fill="${t.muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">${primarySub}</text>
 
-  <text x="24" y="74" fill="${t.muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Public repositories</text>
-  <text x="388" y="74" text-anchor="end" fill="${t.fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">${stats.publicRepos}</text>
-
-  <text x="24" y="102" fill="${t.muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Total stars</text>
-  <text x="388" y="102" text-anchor="end" fill="${t.fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">${stats.totalStars}</text>
-
-  <text x="24" y="130" fill="${t.muted}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Contributions (last 12m)</text>
-  <text x="388" y="130" text-anchor="end" fill="${t.fg}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600">${stats.contributions}</text>
-
-  <text x="24" y="154" fill="${t.muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Updated ${escapeXml(stats.updatedDate)} UTC</text>
-
-  <rect x="428.5" y="0.5" width="411" height="167" rx="8" fill="${t.bg}" stroke="${t.border}" />
-  <text x="456" y="34" fill="${t.fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Languages (owned public repos)</text>
-  <line x1="456" y1="46" x2="812" y2="46" stroke="${t.divider}" stroke-width="1" />
-
-  ${barMarkup}
-  ${langListMarkup}
-
-  <text x="456" y="154" fill="${t.muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Source: GitHub GraphQL API</text>
+  <line x1="0" y1="68.5" x2="840" y2="68.5" stroke="${t.rule}" stroke-width="1" />
+  <text x="0" y="84" fill="${t.muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Updated ${escapeXml(stats.updatedDate)} UTC</text>
+  <text x="840" y="84" text-anchor="end" fill="${t.muted}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Owned public repos / GitHub GraphQL API</text>
 </svg>
 `;
 }
