@@ -11,9 +11,9 @@ I prefer compact codebases with few dependencies and clear limits over heavy fra
 #### Stack
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=js%2Cnodejs%2Cpy%2Ccpp%2Chtml%2Ccss%2Cgit&theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=js%2Cnodejs%2Cpy%2Ccpp%2Chtml%2Ccss%2Cgit&theme=light" />
-  <img alt="JavaScript, Node.js, Python, C++, HTML, CSS, and Git" src="https://skillicons.dev/icons?i=js%2Cnodejs%2Cpy%2Ccpp%2Chtml%2Ccss%2Cgit&theme=light" height="42" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=js%2Ccpp%2Cpy&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=js%2Ccpp%2Cpy&theme=light" />
+  <img alt="JavaScript, C++, and Python" src="https://skillicons.dev/icons?i=js%2Ccpp%2Cpy&theme=light" height="42" />
 </picture>
 
 #### Contact
