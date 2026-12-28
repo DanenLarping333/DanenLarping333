@@ -2,8 +2,6 @@
 
 Student developer in Singaraja, Indonesia. I write small CLI tools, web pages, and runtime safety rules for coding agents.
 
-I prefer compact codebases with few dependencies and clear limits over heavy frameworks or flashy dashboards.
-
 #### Projects
 
 - **[untrusted](https://github.com/DanenLarping333/untrusted)**: three Agent Skills (`untrusted-input`, `secret-hygiene`, `untrusted-repo`) and a read-only Node.js secret scanner that help keep coding agents from leaking secrets or running unfamiliar code blindly.
