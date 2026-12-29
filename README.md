@@ -1,6 +1,6 @@
 ### Danendra
 
-Student developer in Singaraja, Indonesia. I write small CLI tools, web pages, and runtime safety rules for coding agents.
+Student developer in Indonesia. I write small CLI tools, web pages, and runtime safety rules for coding agents.
 
 #### Projects
 
